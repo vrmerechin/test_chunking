@@ -20,6 +20,7 @@ def chunk_dataframe_by_column(
 
     Raises:
         ValueError: Если min_chunk_size <= 0
+        UserWarning: Если df пустой
     """
     # ═══════════════════════════════════════════════════════════════
     # ПРОВЕРКА 1: Пустой DataFrame
@@ -63,8 +64,6 @@ def chunk_dataframe_by_column(
         # ПРОВЕРКА: Достаточно ли строк для чанка?
         # ───────────────────────────────────────────────────────────
         if len(current_indices) >= min_chunk_size:
-            # df.loc[индексы] - выбирает строки по индексам
-            # .copy() - создаёт копию
             yield df.loc[current_indices]
 
             # Очищаем буфер для следующего чанка
@@ -75,7 +74,7 @@ def chunk_dataframe_by_column(
     # ═══════════════════════════════════════════════════════════════
     # После цикла в буфере могут остаться строки, которые не набрали min_chunk_size.
     if current_indices:
-        yield df.loc[current_indices].copy()
+        yield df.loc[current_indices]
 
 
 if __name__ == "__main__":
